@@ -1,0 +1,95 @@
+defaults:
+  - override hydra/job_logging: colorlog
+  - override hydra/hydra_logging: colorlog
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false
+
+model:
+  VALID_LOSS_TYPES: ["weighted_binary_crossentropy", "categorical_crossentropy", "binary_crossentropy", "weighted_bce"]
+  conv_filters: [32, 64, 128, 256, 512]
+  dense_layers: [1024, 512]
+  layer_index: 145
+  dropout_index: 51
+  flatten_index: 29
+  dense_index: 87
+  dropout_rates:
+    conv: 0.25
+    dense: 0.5 
+  IMG_SIZE: 224
+  NUM_CHANNELS: 3
+  
+  # OPTIONAL: set these manually
+  CLASS_NAMES: null
+  NUM_CLASSES: null
+  LABEL_MODE: null
+
+  LEARNING_RATE: 0.001
+  NUM_EPOCHS: 3
+  DROPOUT_RATE: 0.25
+  BATCH_SIZE: 32
+  LOSS: "weighted_bce"
+  OPTIMIZER: "adam"
+  ACTIVATION: "relu"
+  KERNEL_SIZE: 3
+  INITIAL_FILTERS: 32
+
+scheduler:
+  scheduler_type: 'time'
+  decay: 0.001
+
+data:
+  base_dir: "data"
+  orig: "split_data"
+  TRAIN_SPLIT: 0.2
+  VALIDATION_SPLIT: 0.5
+  IMG_PATH: "data/disease/ab_u_msameh_adel_20201214_172141.jpg" 
+
+wandb:
+  project: "ai-dent-train"
+  entity: "your_wandb_entity"
+  DATASET: "xray images"
+  log_freq: 100
+  save_model: true
+  save_code: true
+  notes: "Initial run with new configuration"
+  tags: ["xray", "cnn", "medical"]
+
+training:
+  EARLY_STOPPING:
+    patience: 10
+    min_delta: 0.001
+  REDUCE_LR_ON_PLATEAU:
+    factor: 0.1
+    patience: 5
+    min_lr: 1e-6
+  CLASS_WEIGHT: "balanced"
+
+evaluation:
+  METRICS: ["accuracy", "precision", "recall", "f1_score", "auc"]
+  COLORS: ['aqua', 'darkorange', 'cornflowerblue', 'red', 'green', 'yellow', 'purple', 'pink', 'brown', 'gray']
+  CONFUSION_MATRIX: true
+  CLASSIFICATION_REPORT: true
+
+transforms:
+  - name: RandomRotation
+    params:
+      factor: 0.025
+  - name: RandomFlip
+    params:
+      mode: 'horizontal'
+  - name: RandomContrast
+    params:
+      factor: 0.1
+
+experiment:
+  NAME: "xray_classification_v1"
+  DESCRIPTION: "X-ray image classification using CNN for disease detection"
+  SEED: 42
+  REMARKS: null
