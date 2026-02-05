@@ -137,7 +137,7 @@ typing_extensions==4.12.2
 tzdata==2024.2
 tzlocal==5.2
 ujson==5.10.0
-urllib3==2.2.3
+urllib3==2.6.3
 uvicorn==0.34.0
 wandb==0.19.1
 websockets==13.1
