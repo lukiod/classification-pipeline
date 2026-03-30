@@ -93,7 +93,7 @@ pydantic==2.10.3
 pydantic-extra-types==2.10.1
 pydantic-settings==2.7.0
 pydantic_core==2.27.1
-Pygments==2.18.0
+Pygments==2.20.0
 pyparsing==3.2.0
 python-dateutil==2.9.0.post0
 python-dotenv==1.0.1
